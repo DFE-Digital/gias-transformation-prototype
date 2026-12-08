@@ -8,18 +8,16 @@
 {% set pageName = "Home" %}
 {% set activeNav = "Search" %}
 
-{#
-  Masthead content is rendered by layouts/masthead.html using these variables.
-  No start button on the home page.
-#}
+<!-- MASTHEAD -->
 {% set mastheadTitle = "Find education provider records" %}
 {% set mastheadDescription = "Search and download records for education providers, provider groups and governance in England." %}
 {# Smaller masthead type, so the search and download headings lead the page #}
 {% set mastheadTitleClasses = "dfe-masthead__title--l govuk-!-margin-bottom-2" %}
 {% set mastheadDescriptionClasses = "dfe-masthead__description--l govuk-!-margin-bottom-2" %}
-{# The search band sits flush against the masthead #}
+<!-- Set search section flush to masthead -->
 {% set mainClasses = "govuk-!-padding-top-0" %}
 
+<!-- Details component for explanation of new terms -->
 {% set detailsHtml %}
   <p class="govuk-body">Education providers include:</p>
   <ul class="govuk-list govuk-list--bullet">
@@ -44,44 +42,38 @@
 {% endset %}
 
 {% block content %}
-
-  <!-- Inset text - yellow highlight 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full">
-
-      <div class="govuk-inset-text inset-yellow">
-        <h3 class="govuk-notification-banner__heading">
-          This service is replacing Get Information About Schools (GIAS)
-        </h3>
-        <p>You can continue to use GIAS until <span class="govuk-!-font-weight-bold">26 July 2027</span> at <a class="govuk-link" href="#">getinformationaboutschools.service.gov.uk</a>.
-        </p>
-
-        <p>
-            If you're looking for detailed information about individual schools, use <a class="govuk-link govuk-link--no-visited-state" href="#">School Profiles</a>. The service provides more detailed school information and lets you compare schools.
-          </p>
-
-        <details class="govuk-details">
-          <summary class="govuk-details__summary">
-            <span class="govuk-details__summary-text">
-              Why is GIAS being replaced?
-            </span>
-          </summary>
-          <div class="govuk-details__text">
-            <p>
-            This new service focuses on providing an accurate and authoritative register of education providers, provider groups and governors in England. It has been designed to improve data quality, respond more easily to changes in data and policy requirements, and provide better access to education provider data.
+  <!-- Yellow highlighted message-->
+  <div class="dfe-search-band govuk-!-padding-0">
+    <div class="dfe-message-band govuk-!-padding-bottom-0">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+          <div class="#">
+            <h3 class="govuk-notification-banner__heading">
+              This service is replacing Get Information About Schools (GIAS)
+            </h3>
+            <p>You can continue to use GIAS until <span class="govuk-!-font-weight-bold">26 July 2027</span> at <a class="govuk-link" href="#">getinformationaboutschools.service.gov.uk</a>.
             </p>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary">
+                <span class="govuk-details__summary-text">
+                  Why is GIAS being replaced?
+                </span>
+              </summary>
+              <div class="govuk-details__text">
+                <p>
+                This new service focuses on providing an accurate and authoritative register of education providers, provider groups and governors in England. It has been designed to improve data quality, respond more easily to changes in data and policy requirements, and provide better access to education provider data.
+                </p>
+              </div>
+            </details>
             <p>
-            People looking for detailed information about individual schools can use School Profiles, which has been designed specifically to meet those needs.
+              Use <a class="govuk-link govuk-link--no-visited-state" href="#">Find and compare school and college profiles</a> to view broader information such as results, policies, Ofsted reports and pupil destinations, and to compare schools.
             </p>
           </div>
-        </details>
-        
+        </div>
       </div>
-
     </div>
   </div>
--->
-  
+
   <!-- SEARCH -->
   <div class="dfe-search-band">
     <div class="govuk-grid-row">
@@ -130,7 +122,7 @@
 
           </div>
 
-          {# A single checkbox needs no fieldset. Default off: closed records are hidden unless ticked. #}
+          <!-- Closed records are hidden unless checked. -->
           {{ govukCheckboxes({
             name: "include_closed",
             classes: "govuk-checkboxes--small govuk-!-margin-top-2 govuk-!-margin-bottom-4",
@@ -160,7 +152,7 @@
                 <a class="govuk-link govuk-link--no-visited-state" href="/results?what=*&amp;kind=group">Browse education provider groups</a>
               </li>
               <li>
-                {# Placeholder: no governors browse view exists in the prototype yet #}
+                <!-- PLACEHOLDER: No governors browse option in the prototype yet -->
                 <a class="govuk-link govuk-link--no-visited-state" href="#">Browse governors</a>
               </li>
             </ul>
@@ -203,7 +195,8 @@
     <div class="govuk-grid-column-two-thirds">
 
       <h2 class="govuk-heading-l">Related services</h2>
-
+      
+      <!-- FCSC -->
       <h3 class="govuk-heading-m">
         Find and compare school and college profiles
         <strong class="govuk-tag govuk-tag--green govuk-!-margin-left-2">New service</strong>
@@ -221,17 +214,17 @@
         <li>destinations after secondary</li>
       </ul>
       <p class="govuk-body">
-      <a class="govuk-link" href="#">Explore Find and compare school and college profiles (opens in a new tab)</a>.
+        <a href="https://find-compare-schools-colleges.service.gov.uk/search" class="govuk-link" rel="noreferrer noopener" target="_blank">Explore Find and compare school and college profiles (opens in a new tab)</a>
       </p>
 
+      <!-- Ofsted -->
       <h3 class="govuk-heading-m">Ofsted</h3>
       <p class="govuk-body">
         Access Ofsted reports and information for schools, colleges and other education providers.
       </p>
       <p class="govuk-body">
-      <a class="govuk-link" href="#">View Ofsted inspection reports (opens in a new tab)</a>.
+        <a href="https://reports.ofsted.gov.uk/" class="govuk-link" rel="noreferrer noopener" target="_blank">View Ofsted inspection reports (opens in a new tab)</a>
       </p>
-    
     </div>
   </div>
 

@@ -38,8 +38,8 @@ $govuk-font-family: 'Inter', sans-serif;
 .inset-yellow {
   background-color: #fff3cd;
   border-left: 10px solid #ffdd00;
-  margin-top: 0;
-  margin-bottom: 50px;
+  margin:0 auto;
+  max-width: 1170px;
 }
 
 // Inline list
@@ -125,6 +125,31 @@ $govuk-font-family: 'Inter', sans-serif;
 .dfe-quick-search-list__chevron {
   margin-left: govuk-spacing(1);
   vertical-align: middle;
+}
+
+// Message banner
+
+.dfe-message-band {
+  padding-top: govuk-spacing(6);
+  padding-bottom: govuk-spacing(7);
+  background-color: #fff3cd;
+  box-shadow: 0 0 0 100vmax #fff3cd;
+  clip-path: inset(0 -100vmax);
+
+  // The default link blue is 3.9:1 on this tint, below WCAG AA (4.5:1).
+  // Shade-25 blue is 5.9:1.
+  .govuk-link:link,
+  .govuk-link:visited {
+    color: govuk-colour("blue", $variant: "shade-25");
+  }
+
+  .govuk-link:hover {
+    color: govuk-colour("blue", $variant: "shade-50");
+  }
+
+  .govuk-link:focus {
+    color: govuk-colour("black");
+  }
 }
 
 // ============================================================================

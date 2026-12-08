@@ -1,41 +1,16 @@
-{#
-  Masthead layout
-  ===============
-  For key landing pages that show the x-govuk masthead as part of a unified
-  blue header block: GOV.UK header → inverse service navigation → inverse
-  masthead. Other pages should extend layouts/main.html instead.
-
-  The x-govuk masthead documentation says to place the service navigation
-  directly above the masthead and give it the `govuk-service-navigation--inverse`
-  modifier so the two read as a single section.
-
-  Pages using this layout set the masthead content via variables:
-    {% set mastheadTitle = "..." %}          (required)
-    {% set mastheadDescription = "..." %}    (optional)
-    {% set activeNav = "Search" %}             (optional, highlights the nav item)
-  and, optionally, a start button:
-    {% set mastheadStartButtonText = "..." %}
-    {% set mastheadStartButtonHref = "..." %}
-#}
+<!-- MASTHEAD - For key landing pages only. Other pages should use layouts/main.html instead. More details on https://govuk-prototype-components.x-govuk.org/masthead/ -->
 
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 
 {% from "node_modules/@x-govuk/govuk-prototype-components/src/x-govuk/components/masthead/macro.njk" import xGovukMasthead %}
 
 {% block header %}
-  {#
-    Rebuild the header region so the masthead joins the header and service
-    navigation as one continuous block. We do not call super(): we render each
-    piece explicitly in the required order.
-  #}
 
-  {# 1. Standard GOV.UK header (crown logo, rebranded via config.json) #}
   {{ govukHeader({
     homepageUrl: "/",
     containerClasses: "govuk-width-container"
   }) }}
 
-  {# 2. Service navigation, inverse so it sits on the blue block #}
   {{ govukServiceNavigation({
     classes: "govuk-service-navigation--inverse",
     serviceName: serviceName,
@@ -59,7 +34,6 @@
     ]
   }) }}
 
-  {# 3. Inverse masthead, with the prototype phase banner tucked inside it #}
   {{ xGovukMasthead({
     inverse: true,
     phaseBanner: {
@@ -81,6 +55,7 @@
       href: mastheadStartButtonHref
     } if mastheadStartButtonText
   }) }}
+
 {% endblock %}
 
 {% block scripts %}
